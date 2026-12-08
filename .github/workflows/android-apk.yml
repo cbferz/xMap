@@ -22,6 +22,16 @@ jobs:
         with:
           lfs: true
 
+      - name: Check Unity license
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Missing UNITY_LICENSE. Add your Unity Personal .ulf content in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Build APK with Unity
         uses: game-ci/unity-builder@v4
         env:
@@ -47,13 +57,23 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Preserve Unity logs on failure
+      - name: Collect Unity logs on failure
+        if: failure()
+        shell: bash
+        run: |
+          mkdir -p BuildLogs
+          for candidate in /root/.config/unity3d/Editor.log /github/home/.config/unity3d/Editor.log /home/runner/.config/unity3d/Editor.log; do
+            if sudo test -f "$candidate"; then
+              sudo cp "$candidate" "BuildLogs/Editor-$(basename "$(dirname "$candidate")").log"
+            fi
+          done
+          sudo chown -R "$(id -u):$(id -g)" BuildLogs
+
+      - name: Upload Unity logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: xMap-Unity-Build-Logs
-          path: |
-            /github/home/.config/unity3d/Editor.log
-            /root/.config/unity3d/Editor.log
+          path: BuildLogs/
           if-no-files-found: warn
           retention-days: 7
