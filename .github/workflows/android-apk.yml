@@ -29,7 +29,6 @@ jobs:
         with:
           targetPlatform: Android
           buildMethod: XMap.Editor.XMapBuild.BuildAndroid
-          androidAppBundle: false
           versioning: Semantic
           version: 0.1.${{ github.run_number }}
 
