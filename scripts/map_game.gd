@@ -224,7 +224,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		touch_points[event.index] = event.position
 		if touch_points.size() >= 2:
 			var points: Array = touch_points.values()
-			var distance := points[0].distance_to(points[1])
+			var distance: float = points[0].distance_to(points[1])
 			if pinch_start_distance > 0.0:
 				map_scale = clampf(pinch_start_scale.x * distance / pinch_start_distance, 0.55, 2.4)
 				world.scale = Vector2.ONE * map_scale
