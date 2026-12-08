@@ -32,6 +32,13 @@ jobs:
           versioning: Semantic
           version: 0.1.${{ github.run_number }}
 
+      - name: Verify APK
+        shell: bash
+        run: |
+          test -s Builds/Android/xMap.apk
+          test "$(stat -c%s Builds/Android/xMap.apk)" -gt 102400
+          file Builds/Android/xMap.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -39,3 +46,14 @@ jobs:
           path: Builds/Android/xMap.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Preserve Unity logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xMap-Unity-Build-Logs
+          path: |
+            /github/home/.config/unity3d/Editor.log
+            /root/.config/unity3d/Editor.log
+          if-no-files-found: warn
+          retention-days: 7
