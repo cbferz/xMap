@@ -30,10 +30,14 @@
 - `Assets/Scripts/UI` — интерфейс.
 - `Assets/Scenes` — игровые сцены.
 
-## Сборка
+## Автоматическая сборка APK
 
-Проект открывается в Unity Hub. Для Android-сборки установите Android Build Support вместе с SDK, NDK и OpenJDK через Unity Hub.
+Сборка запускается автоматически при push в `main` или вручную через GitHub Actions → **xMap Android APK** → Run workflow. Готовый файл `xMap.apk` публикуется в разделе **Artifacts** под именем `xMap-Android-APK` (срок хранения — 14 дней).
+
+Для сборки необходимо один раз добавить лицензию Unity в репозиторий: Settings → Secrets and variables → Actions → New repository secret. Имя секрета — `UNITY_LICENSE`, значение — полное содержимое файла лицензии Unity Personal (`.ulf`). Сам файл лицензии в репозиторий добавлять нельзя.
+
+Локально проект открывается в Unity Hub версии `6000.0.40f1`. Для Android установите Android Build Support вместе с SDK, NDK и OpenJDK.
 
 ## Статус
 
-Начальная структура проекта. Игровые механики и Android-сборка будут добавляться поэтапно.
+Настроен CI-процесс Android APK и автоматическая публикация APK в Artifacts. Для успешной сборки требуется секрет `UNITY_LICENSE`. Игровые механики находятся на раннем этапе разработки.
