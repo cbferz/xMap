@@ -11,6 +11,7 @@ namespace XMap.Map
         public int Owner { get; private set; }
         private Mesh mesh;
         private MeshRenderer meshRenderer;
+        private MaterialPropertyBlock propertyBlock;
         private static readonly Color[] OwnerColors =
         {
             new Color(0.10f, 0.31f, 0.55f),
@@ -41,10 +42,10 @@ namespace XMap.Map
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
             GetComponent<MeshFilter>().sharedMesh = mesh;
-            var collider = GetComponent<MeshCollider>();
-            collider.sharedMesh = mesh;
+            GetComponent<MeshCollider>().sharedMesh = mesh;
             meshRenderer = GetComponent<MeshRenderer>();
             meshRenderer.sharedMaterial = material;
+            propertyBlock = new MaterialPropertyBlock();
             ApplyOwnerColor();
             CreateBorder(polygon);
         }
@@ -57,8 +58,10 @@ namespace XMap.Map
 
         private void ApplyOwnerColor()
         {
-            if (meshRenderer != null)
-                meshRenderer.sharedMaterial.color = OwnerColors[Mathf.Abs(Owner) % OwnerColors.Length];
+            if (meshRenderer == null) return;
+            meshRenderer.GetPropertyBlock(propertyBlock);
+            propertyBlock.SetColor("_Color", OwnerColors[Mathf.Abs(Owner) % OwnerColors.Length]);
+            meshRenderer.SetPropertyBlock(propertyBlock);
         }
 
         private void CreateBorder(IReadOnlyList<Vector2> polygon)
