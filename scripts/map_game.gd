@@ -89,28 +89,30 @@ func _create_hud() -> void:
 	ui.add_child(root)
 
 	var top := _panel(root, Rect2(12, 12, 456, 76))
+	var header := VBoxContainer.new()
+	header.position = Vector2(16, 5)
+	header.add_theme_constant_override("separation", 0)
+	top.add_child(header)
 	var title := Label.new()
 	title.text = "xMap"
-	title.position = Vector2(16, 8)
 	title.add_theme_font_size_override("font_size", 25)
 	title.add_theme_color_override("font_color", Color("#f0f5fa"))
-	top.add_child(title)
+	header.add_child(title)
 	var status := Label.new()
 	status.name = "Status"
 	status.text = status_text
-	status.position = Vector2(18, 43)
 	status.add_theme_font_size_override("font_size", 12)
 	status.add_theme_color_override("font_color", Color("#aebdca"))
-	top.add_child(status)
+	header.add_child(status)
 
 	var side := _button(root, "СТОРОНА", Rect2(350, 390, 118, 52))
 	side.pressed.connect(_cycle_faction)
 	var bottom := _panel(root, Rect2(12, 772, 456, 70))
-	var capture := _button(bottom, "ЗАХВАТ", Rect2(8, 10, 104, 48))
+	var capture := _button(root, "ЗАХВАТ", Rect2(20, 782, 104, 48))
 	capture.pressed.connect(_capture_selected)
-	var save := _button(bottom, "СОХРАНИТЬ", Rect2(124, 10, 142, 48))
+	var save := _button(root, "СОХРАНИТЬ", Rect2(136, 782, 142, 48))
 	save.pressed.connect(_save_game)
-	var view := _button(bottom, "2D / 3D", Rect2(278, 10, 164, 48))
+	var view := _button(root, "2D / 3D", Rect2(290, 782, 164, 48))
 	view.pressed.connect(_toggle_view)
 
 func _panel(parent: Control, rect: Rect2) -> PanelContainer:
@@ -177,7 +179,7 @@ func _toggle_view() -> void:
 	_update_status()
 
 func _update_status() -> void:
-	var label := ui.get_node_or_null("HudRoot/PanelContainer/Status")
+	var label := ui.get_node_or_null("HudRoot/PanelContainer/VBoxContainer/Status")
 	if label:
 		label.text = status_text
 
