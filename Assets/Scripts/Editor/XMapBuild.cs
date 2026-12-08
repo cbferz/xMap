@@ -61,13 +61,14 @@ namespace XMap.Editor
             light.intensity = 1.1f;
             light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
 
-            var map = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            var map = GameObject.CreatePrimitive(PrimitiveType.Quad);
             map.name = "World Map";
             map.transform.position = Vector3.zero;
-            map.transform.localScale = new Vector3(6f, 1f, 4f);
+            map.transform.localScale = new Vector3(60f, 40f, 1f);
             var renderer = map.GetComponent<Renderer>();
-            var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-            if (material.shader == null) material.shader = Shader.Find("Standard");
+            var shader = Shader.Find("Unlit/Color");
+            if (shader == null) shader = Shader.Find("Standard");
+            var material = new Material(shader);
             material.color = new Color(0.12f, 0.16f, 0.18f);
             renderer.sharedMaterial = material;
 
